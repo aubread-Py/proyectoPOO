@@ -1,6 +1,6 @@
 package tipos;
 import java.util.List;
-public class Planetas {
+public class Planeta {
     private String nombre;
     private String tamanio;
     private TipoPlaneta tipo;
@@ -12,7 +12,7 @@ public class Planetas {
 
 
 
-    public Planetas(List<Saterite> Saterites, Boolean atmosfera, Boolean errante, String nombre, String tamanio, Double temperatura, TipoPlaneta tipo, Integer id) {
+    public Planeta(List<Saterite> Saterites, Boolean atmosfera, Boolean errante, String nombre, String tamanio, Double temperatura, TipoPlaneta tipo, Integer id) {
         this.Saterites = Saterites;
         this.atmosfera = atmosfera;
         this.errante = errante;
@@ -87,6 +87,28 @@ public class Planetas {
     public Integer getId() {
         return id;
     }
+    
+    public void muerteEstrella(Double porTemp){
+        if(this.getErrante()){
+            System.out.println("El planeta seleccionado es errante y no orbita alrededor de ninguna estrella");
+        }else{
+            this.setErrante( true);
+            this.setTemperatura((double) Math.round(this.getTemperatura()*porTemp));
+            }
+        
+    }
+        public Double TemperaturaComparativo(Planeta planeta){
+            Double tempNumerador = this.getTemperatura();
+            Double tempDenominador = planeta.getTemperatura();
+            return tempNumerador / tempDenominador;
+        }
+
+
+
+    }
+
+
+
 
    
 }
