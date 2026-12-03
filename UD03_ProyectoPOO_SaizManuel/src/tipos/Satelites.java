@@ -3,7 +3,7 @@ public class Satelites {
     private String nombre;
     private TipoSatelite tipo;
     private Integer distancia;
-    private Planetas planeta;
+    private Planeta planeta;
     private Boolean hielo;
     private final Integer id;
     public String getNombre() {
@@ -15,8 +15,12 @@ public class Satelites {
     public TipoSatelite getTipo() {
         return tipo;
     }
-    public void setTipo(TipoSatelite tipo) {
-        this.tipo = tipo;
+    public void setTipo(TipoSatelite tipo) throws Error{
+        try {
+                this.tipo = tipo;
+        } catch (Exception e) {
+            throw new ArithmeticException("Dicho tipo no existe");
+        }
     }
     public Integer getDistancia() {
         return distancia;
@@ -24,10 +28,10 @@ public class Satelites {
     public void setDistancia(Integer distancia) {
         this.distancia = distancia;
     }
-    public Planetas getPlaneta() {
+    public Planeta getPlaneta() {
         return planeta;
     }
-    public void setPlaneta(Planetas planeta) {
+    public void setPlaneta(Planeta planeta) {
         this.planeta = planeta;
     }
     public Boolean getHielo() {
@@ -42,7 +46,7 @@ public class Satelites {
     public String toString() {
         return "Satelites [nombre:" + nombre +  "\nplaneta:" + planeta + "]";
     }
-    public Satelites(String nombre, TipoSatelite tipo, Integer distancia, Planetas planeta, Boolean hielo, Integer id) {
+    public Satelites(String nombre, TipoSatelite tipo, Integer distancia, Planeta planeta, Boolean hielo, Integer id) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.distancia = distancia;
