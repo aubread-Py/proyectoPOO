@@ -1,5 +1,6 @@
 package tipos;
 import java.util.List;
+import java.util.ArrayList;
 public class Planeta {
     private String nombre;
     private TipoPlaneta tipo;
@@ -93,9 +94,9 @@ public class Planeta {
     }
     public void eliminarSatelite(Integer id){
         Boolean encontrado = false;
-        for(Satelite s:satelites){
-            if(s.getId().equals(id)){
-                satelites.remove(s);
+        for(Satelite i:satelites){
+            if(i.getId().equals(id)){
+                satelites.remove(i);
                 encontrado=true;
                 break;
             }
@@ -104,5 +105,49 @@ public class Planeta {
             System.out.println("No se ha encontrado");
         }
     }
-    //Hacer C5-C10
+    public Integer contarSatelites(){
+        return this.satelites.size();
+    }
+    public List<Satelite> filtroHielo(){
+        List<Satelite> res = new ArrayList<>();
+        for (Satelite i : satelites) {
+            if (i.getHielo()) {
+                res.add(i);
+            }
+        }
+        return res;
+    }
+    public Satelite sateliteMasLejano(){
+        Satelite masAlto = null;
+        Integer mayorDistancia = 0;
+        for (Satelite i : satelites) {
+            if (i.getDistancia() > mayorDistancia) {
+                mayorDistancia = i.getDistancia();
+                masAlto = i;
+            }
+        }
+        return masAlto;
+    }
+    public Double mediaLejania(){
+        Double contador = 0.0;
+        Double total = 0.0;
+        for (Satelite i : satelites) {
+            total += (double) i.getDistancia();
+            contador += 1.0;
+        }
+        return total/contador;
+    }
+    public Integer distanciaTotalRecursivo(){
+        return auxiliar(0);
+    }
+    private Integer auxiliar(int i){
+        Integer res;
+        if (i==satelites.size()) {
+            res=0;
+        } else {
+            res=satelites.get(i).getDistancia() + auxiliar(i+1);
+        }
+        return res;
+    }
+    //public List<Planeta> comunPlanetas(Planeta planeta, )
 }

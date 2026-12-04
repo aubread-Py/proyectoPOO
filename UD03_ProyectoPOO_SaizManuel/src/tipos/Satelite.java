@@ -15,12 +15,8 @@ public class Satelite {
     public TipoSatelite getTipo() {
         return tipo;
     }
-    public void setTipo(TipoSatelite tipo) throws Error{
-        try {
-                this.tipo = tipo;
-        } catch (Exception e) {
-            throw new ArithmeticException("Dicho tipo no existe");
-        }
+    public void setTipo(TipoSatelite tipo) {
+        this.tipo = tipo;
     }
     public Integer getDistancia() {
         return distancia;
