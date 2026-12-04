@@ -176,25 +176,26 @@ public class Planeta {
 
 //C9
 public Integer getDistanciaTotalSatelitesPlaneta(){
-    Integer total = 0;
-    for(Satelite c:satelites){
-        total += c.getDistancia();
+    Integer res = 0;
+    for(Satelite satelite:satelites){
+        res += satelite.getDistancia();
     }
-    return total;
+    return res;
 }
 public Integer getDistanciaTotalSatelitesPlanetaRecursivo(){
-    return getDistanciaTotalSatelitesPlanetaRecursivoHelper(satelites.size);
+    return auxiliar(0);
 }
 
-private Integer getDistanciaTotalSatelitesPlanetaRecursivoHelper(List<Satelite> satelites, Integer index){
-    if(index >= satelites.size()){
-        return 0;
-    }
-    Satelite c = satelites.get(index);
-    return c.getDistancia() + getDistanciaTotalSatelitesPlanetaRecursivoHelper(satelites, index + 1);
+private Integer auxiliar(int i){
+    Integer res;
+    if (i==satelites.size()){
+        res = 0;    
+    }else{
+        res=satelites.get(i).getDistancia() + auxiliar(i+1);
+        return res;
 }
 
-//C10
+//C10(haz los ej del Examen del Tema 2 pero adaptados a esta base de datos)
 
 
 
