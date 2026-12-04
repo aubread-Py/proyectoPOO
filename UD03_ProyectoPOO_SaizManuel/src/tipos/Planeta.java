@@ -4,7 +4,7 @@ public class Planeta {
     private String nombre;
     private TipoPlaneta tipo;
     private TamanioPlaneta tamanio;
-    private List<Satelites> Satelites;
+    private List<Satelite> satelites;
     private Boolean atmosfera;
     private Double temperatura;
     private Boolean Errante;
@@ -27,11 +27,11 @@ public class Planeta {
     public void setTamanio(TamanioPlaneta tamanio) {
         this.tamanio = tamanio;
     }
-    public List<Satelites> getSatelites() {
-        return Satelites;
+    public List<Satelite> getSatelites() {
+        return satelites;
     }
-    public void setSatelites(List<Satelites> satelites) {
-        Satelites = satelites;
+    public void setSatelites(List<Satelite> satelites) {
+        this.satelites = satelites;
     }
     public Boolean getAtmosfera() {
         return atmosfera;
@@ -57,11 +57,11 @@ public class Planeta {
     public String toString() {
         return "Planetas [Planeta: " + nombre + "\n" + (getErrante()==true?"Es errante":"No es errante") + "]";
     }
-    public Planeta(String nombre, TipoPlaneta tipo, TamanioPlaneta tamanio, List<tipos.Satelites> satelites, Boolean atmosfera, Double temperatura, Boolean errante, Integer id) {
+    public Planeta(String nombre, TipoPlaneta tipo, TamanioPlaneta tamanio, List<tipos.Satelite> satelites, Boolean atmosfera, Double temperatura, Boolean errante, Integer id) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.tamanio = tamanio;
-        Satelites = satelites;
+        this.satelites = satelites;
         this.atmosfera = atmosfera;
         this.temperatura = temperatura;
         Errante = errante;
@@ -81,4 +81,28 @@ public class Planeta {
         Double tempDenominador = planeta.getTemperatura();
         return tempNumerador/tempDenominador;
     }
+    public Satelite buscarSatelite(Integer id){
+        Satelite res = null;
+        for(Satelite s:satelites){
+            if(s.getId().equals(id)){
+                res=s;
+                break;
+            }
+        }
+        return res;
+    }
+    public void eliminarSatelite(Integer id){
+        Boolean encontrado = false;
+        for(Satelite s:satelites){
+            if(s.getId().equals(id)){
+                satelites.remove(s);
+                encontrado=true;
+                break;
+            }
+        }
+        if (!encontrado) {
+            System.out.println("No se ha encontrado");
+        }
+    }
+    //Hacer C5-C10
 }

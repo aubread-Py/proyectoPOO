@@ -1,5 +1,5 @@
 package tipos;
-public class Satelites {
+public class Satelite {
     private String nombre;
     private TipoSatelite tipo;
     private Integer distancia;
@@ -46,12 +46,26 @@ public class Satelites {
     public String toString() {
         return "Satelites [nombre:" + nombre +  "\nplaneta:" + planeta + "]";
     }
-    public Satelites(String nombre, TipoSatelite tipo, Integer distancia, Planeta planeta, Boolean hielo, Integer id) {
+    public Satelite(String nombre, TipoSatelite tipo, Integer distancia, Planeta planeta, Boolean hielo, Integer id) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.distancia = distancia;
         this.planeta = planeta;
         this.hielo = hielo;
         this.id = id;
+    }
+    public void pierdePlaneta(){
+        if (this.getTipo() == TipoSatelite.Errante){
+            System.out.println("El satélite seleccionado es errante y no orbita alrededor de ningún planeta u asteroide");
+        }
+        else{
+            this.setTipo(TipoSatelite.Errante);
+            this.setDistancia(0);
+        }
+    }
+    public Double distanicaComparativa(Satelite satelite){
+        Double distNumerador = (double) this.getDistancia();
+        Double distDenominador = (double) satelite.getDistancia();
+        return distNumerador/distDenominador;
     }
 }
