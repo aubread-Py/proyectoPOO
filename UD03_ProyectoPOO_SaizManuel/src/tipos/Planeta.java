@@ -130,11 +130,11 @@ public class Planeta {
         }
     }
     //Hacer C5-C10
-    //C4
+    //C5
     public Integer contarSatelites(){
         return satelites.size();
     }
-    //C5
+    //C6
     public ListfiltroAtmosfera(Boolean atmosfera){
         List<Satelite> res = new ArrayList<>();
         for(Satelite i:satelites){
@@ -144,7 +144,17 @@ public class Planeta {
         }
         return res;
     }
-    //C6
+    //C7
+    public List<Satelite> filtroHIELO(String tamanio){
+        List<Satelite> res = new ArrayList<>();
+        for(Satelite i:satelites){
+            if(i.getHielo()){
+                res.add(i);
+            }
+        }
+        return res;
+    }
+    //C8
     public Double MediaLegania(){
         Double contador = 0.0;
         Double total   = 0.0;
@@ -154,15 +164,7 @@ public class Planeta {
         }
         return total/contador;
     }
-
-
-
-
-
-
-
-
-
+    //C8
 
 
 
@@ -173,14 +175,15 @@ public class Planeta {
 
 
 //C9
-public ListfiltroRocoso(Boolean tipo){
-        List<Planeta> res = new ArrayList<>();
-        for(Planeta i:Planeta){
-            if(s.getR   ()){
-                res.add(s);
-            }
-        }
-        return res;
-    }
+
+
+
+
+
+
+
+
+
+
 
 }
