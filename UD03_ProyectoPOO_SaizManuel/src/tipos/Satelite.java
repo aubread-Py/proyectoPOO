@@ -1,15 +1,15 @@
 package tipos;
-public class Saterite {
+public class Satelite {
     private String nombre;
-    private String Saterite;
+    private String Satelite;
     private String tamanio;
     private Integer distancia;
     private Boolean hielo;
     public Planeta planeta;
     private final Integer id;
 
-    public Saterite(String Saterite, Integer distancia, Boolean hielo, Integer id, String nombre, Planetas planeta, String tamanio) {
-        this.Saterite = Saterite;
+    public Satelite(String Satelite, Integer distancia, Boolean hielo, Integer id, String nombre, Planeta planeta, String tamanio) {
+        this.Satelite = Satelite;
         this.distancia = distancia;
         this.hielo = hielo;
         this.id = id;
@@ -26,8 +26,8 @@ public class Saterite {
     } catch(Exception e){
         System.out.println("Error: " + e.getMessage());
     }
-    public String getSaterite() {
-        return Saterite;
+    public String getSatelite() {
+        return Satelite;
     }
 
     public String getTamanio() {
@@ -54,8 +54,8 @@ public class Saterite {
         this.nombre = nombre;
     }
 
-    public void setSaterite(String Saterite) {
-        this.Saterite = Saterite;
+    public void setSatelite(String Satelite) {
+        this.Satelite = Satelite;
     }
 
     public void setTamanio(String tamanio) {
@@ -76,11 +76,11 @@ public class Saterite {
 
     @Override
     public String toString() {
-        return "Saterite [nombre: " + nombre + "\nplaneta: " + planeta + "]";
+        return "Satelite [nombre: " + nombre + "\nplaneta: " + planeta + "]";
     }
 
     public String (Integer numero) {
-            numero = this.planeta.getSaterites().toString(); 
+            numero = this.planeta.getSatelites().toString(); 
             return numero;
 
 

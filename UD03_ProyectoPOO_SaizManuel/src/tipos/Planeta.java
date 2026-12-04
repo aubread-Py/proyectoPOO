@@ -1,10 +1,11 @@
 package tipos;
+import java.util.ArrayList;
 import java.util.List;
 public class Planeta {
     private String nombre;
     private String tamanio;
     private TipoPlaneta tipo;
-    private List<Saterite>Saterite;
+    private List<Satelite> satelites;
     private Double temperatura;
     private Boolean atmosfera;
     private Boolean errante;
@@ -12,8 +13,8 @@ public class Planeta {
 
 
 
-    public Planeta(List<Saterite> Saterite, Boolean atmosfera, Boolean errante, String nombre, String tamanio, Double temperatura, TipoPlaneta tipo, Integer id) {
-        this.Saterite = Saterite;
+    public Planeta(List<Satelite> satelites, Boolean atmosfera, Boolean errante, String nombre, String tamanio, Double temperatura, TipoPlaneta tipo, Integer id) {
+        this.satelites = satelites;
         this.atmosfera = atmosfera;
         this.errante = errante;
         this.nombre = nombre;
@@ -47,12 +48,12 @@ public class Planeta {
         this.tipo = tipo;
     }
 
-    public List<Saterite> getSaterite() {
-        return Saterite;
+    public List<Satelite> getSatelites() {
+        return satelites;
     }
 
-    public void setSaterite(List<Saterite> Saterite) {
-        this.Saterite = Saterite;
+    public void setSatelites(List<Satelite> satelites) {
+        this.satelites = satelites;
     }
 
     public Double getTemperatura() {
@@ -103,7 +104,7 @@ public class Planeta {
             return tempNumerador / tempDenominador;
     }
     }
-
+    //C1
     public Satelite buscarSatelite(Integer id){
         Satelite res = null;
         for(Satelite s:satelites){
@@ -114,6 +115,7 @@ public class Planeta {
         }
         return res;
     }
+    //C4
     public void eliminarSatelite(Integer id){
         Boolean encontrado = false;
         for(Satelite s:satelites){
@@ -128,32 +130,30 @@ public class Planeta {
         }
     }
     //Hacer C5-C10
-
+    //C4
     public Integer contarSatelites(){
         return satelites.size();
     }
-
-    public filtroAtmosfera(Boolean atmosfera){
+    //C5
+    public ListfiltroAtmosfera(Boolean atmosfera){
         List<Satelite> res = new ArrayList<>();
-        for(Satelite s:satelites){
-            if(s.getAtmosfera().equals(atmosfera)){
+        for(Satelite i:satelites){
+            if(s.getHielo()){
                 res.add(s);
             }
         }
         return res;
     }
-
-    
-
-
-
-
-
-
-
-
-
-
+    //C6
+    public Double MediaLegania(){
+        Double contador = 0.0;
+        Double total   = 0.0;
+        for(Satelite i:satelites){
+            total += (double) i.getDistancia();
+            contador+ = 1.0;
+        }
+        return total/contador;
+    }
 
 
 
@@ -171,5 +171,16 @@ public class Planeta {
 
 
 
+
+//C9
+public ListfiltroRocoso(Boolean tipo){
+        List<Planeta> res = new ArrayList<>();
+        for(Planeta i:Planeta){
+            if(s.getR   ()){
+                res.add(s);
+            }
+        }
+        return res;
+    }
 
 }
