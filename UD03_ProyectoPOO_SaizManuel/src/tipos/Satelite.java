@@ -1,7 +1,6 @@
 package tipos;
 public class Satelite {
     private String nombre;
-    private String Satelite;
     private String tamanio;
     private Integer distancia;
     private Boolean hielo;
@@ -26,9 +25,6 @@ public class Satelite {
     } catch(Exception e){
         System.out.println("Error: " + e.getMessage());
     }
-    public String getSatelite() {
-        return Satelite;
-    }
 
     public String getTamanio() {
         return tamanio;
@@ -52,10 +48,6 @@ public class Satelite {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
-    }
-
-    public void setSatelite(String Satelite) {
-        this.Satelite = Satelite;
     }
 
     public void setTamanio(String tamanio) {

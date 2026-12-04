@@ -175,12 +175,26 @@ public class Planeta {
 
 
 //C9
+public Integer getDistanciaTotalSatelitesPlaneta(){
+    Integer total = 0;
+    for(Satelite c:satelites){
+        total += c.getDistancia();
+    }
+    return total;
+}
+public Integer getDistanciaTotalSatelitesPlanetaRecursivo(){
+    return getDistanciaTotalSatelitesPlanetaRecursivoHelper(satelites.size);
+}
 
+private Integer getDistanciaTotalSatelitesPlanetaRecursivoHelper(List<Satelite> satelites, Integer index){
+    if(index >= satelites.size()){
+        return 0;
+    }
+    Satelite c = satelites.get(index);
+    return c.getDistancia() + getDistanciaTotalSatelitesPlanetaRecursivoHelper(satelites, index + 1);
+}
 
-
-
-
-
+//C10
 
 
 
