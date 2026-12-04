@@ -5,7 +5,7 @@ public class Saterite {
     private String tamanio;
     private Integer distancia;
     private Boolean hielo;
-    public Planetas planeta;
+    public Planeta planeta;
     private final Integer id;
 
     public Saterite(String Saterite, Integer distancia, Boolean hielo, Integer id, String nombre, Planetas planeta, String tamanio) {
@@ -79,6 +79,10 @@ public class Saterite {
         return "Saterite [nombre: " + nombre + "\nplaneta: " + planeta + "]";
     }
 
-    
+    public String (Integer numero) {
+            numero = this.planeta.getSaterites().toString(); 
+            return numero;
 
+
+    }
 }
