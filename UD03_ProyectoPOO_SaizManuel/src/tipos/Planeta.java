@@ -149,5 +149,16 @@ public class Planeta {
         }
         return res;
     }
-    //public List<Planeta> comunPlanetas(Planeta planeta, )
+    public void comunPlanetas(Planeta planeta){
+        System.out.print("Coincidencia en tipo: ");
+        System.out.println(this.getTipo() == planeta.getTipo());
+        System.out.print("Coincidencia en tamaño: ");
+        System.out.println(this.getTamanio() == planeta.getTamanio());
+        System.out.print("Coincidencia en atmosfera: ");
+        System.out.println(this.getAtmosfera() == planeta.getAtmosfera());
+        System.out.print("Diferencia de temperaturas: ");
+        System.out.println(this.getTemperatura()>planeta.getTemperatura()?this.getTemperatura()-planeta.getTemperatura():planeta.getTemperatura()-this.getTemperatura());
+        System.out.print("Coincidencia en errante: ");
+        System.out.println(this.getErrante() == planeta.getErrante());
+    }
 }
