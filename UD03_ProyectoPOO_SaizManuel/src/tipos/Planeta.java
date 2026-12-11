@@ -157,8 +157,17 @@ public class Planeta {
         System.out.print("Coincidencia en atmosfera: ");
         System.out.println(this.getAtmosfera() == planeta.getAtmosfera());
         System.out.print("Diferencia de temperaturas: ");
-        System.out.println(this.getTemperatura()>planeta.getTemperatura()?this.getTemperatura()-planeta.getTemperatura():planeta.getTemperatura()-this.getTemperatura());
+        System.out.println(this.getTemperatura() > planeta.getTemperatura()?this.getTemperatura()-planeta.getTemperatura():planeta.getTemperatura()-this.getTemperatura());
         System.out.print("Coincidencia en errante: ");
         System.out.println(this.getErrante() == planeta.getErrante());
+    }
+    public void imprimirGraficoDistancias(Integer kilometrosPorAsteriscos){
+        for (Satelite s : this.getSatelites()) {
+            System.out.println(s.getNombre() + ":");
+            for (int i = 0; i < s.getDistancia(); i++) {
+                System.out.print("#");
+            }
+            System.out.println();
+        }
     }
 }
