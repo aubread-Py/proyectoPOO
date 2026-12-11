@@ -365,17 +365,19 @@ public class Ejercicios {
 		}
 		return res;
 	}
-	
-public static Integer cuentaMultiplo7(Integer a, Integer b) {
-	Integer res=0;
-	for (int i = a; i<=b; i++) {
-		if(i%7==0) {
-			res++;
-	}
-}
+	*/
+//C10.6
+public boolean alternatesTemperature (Double Zone){
+	boolean res=true;
+	for (int i = 1; i<=planetas.size(); i++) {
+		double now=planetas.get(i).getTemperatura();
+        double last=planetas.get(i-1).getTemperatura();
+		if((now>=Zone && last>=Zone)||(now<Zone && last<Zone)) {
+			res=false;
+			break;
+			}
+		}	
 	return res;
 	}
-*/
-
 
 }
