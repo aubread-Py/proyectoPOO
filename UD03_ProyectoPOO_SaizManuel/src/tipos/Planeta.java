@@ -153,7 +153,7 @@ public class Planeta {
         }
         return res;
     }
-    //public List<Planeta> comunPlanetas(Planeta planeta, )
+    //public List<Planeta> comunPlanetas(Planeta planeta, )                      
 
-    
+
 }
