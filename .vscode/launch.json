@@ -5,6 +5,13 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "UD03_ProyectoPOO_SaizManuel/test.Main",
+            "projectName": "UD03_ProyectoPOO_SaizManuel"
+        },
+        {
             "type": "jdk",
             "request": "launch",
             "name": "Launch Java App"
